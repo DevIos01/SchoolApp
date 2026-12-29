@@ -32,6 +32,17 @@ public static class Input
         }
     }
 
+    public static int AskSalary()
+    {
+        while (true)
+        {
+            if (int.TryParse(Ask("Månadslön i kronor: "), out int salary) && salary > 0)
+                return salary;
+
+            Console.WriteLine("Skriv ett heltal, till exempel 35000.");
+        }
+    }
+
     // Email is optional, so an empty answer is saved as NULL
     public static string? AskEmail()
     {

@@ -17,9 +17,13 @@ public class Program
             Console.WriteLine("[3] Lägg till student");
             Console.WriteLine("[4] Visa personal");
             Console.WriteLine("[5] Lägg till personal");
+            Console.WriteLine("[6] Antal lärare per avdelning");
+            Console.WriteLine("[7] Visa klass, kurser och betyg för alla studenter");
+            Console.WriteLine("[8] Visa aktiva kurser");
+            Console.WriteLine("[9] Sätt betyg");
             Console.WriteLine("[0] Avsluta");
 
-            int choice = Input.AskNumber("Val: ", [0, 1, 2, 3, 4, 5]);
+            int choice = Input.AskNumber("Val: ", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
             if (choice == 0)
                 return;
 
@@ -32,6 +36,10 @@ public class Program
                     case 3: StudentMenu.Add(); break;
                     case 4: StaffMenu.Show(); break;
                     case 5: StaffMenu.Add(); break;
+                    case 6: StaffMenu.TeachersPerDepartment(); break;
+                    case 7: StudentMenu.ShowInfo(); break;
+                    case 8: CourseMenu.ShowActive(); break;
+                    case 9: CourseMenu.SetGrade(); break;
                 }
             }
             catch (SqlException ex)

@@ -10,6 +10,11 @@ public class SchoolContext : DbContext
     public DbSet<SchoolClass> Classes { get; set; }
     public DbSet<Staff> Staff { get; set; }
     public DbSet<Role> Roles { get; set; }
+    public DbSet<Department> Departments { get; set; }
+    public DbSet<Course> Courses { get; set; }
+    public DbSet<Enrollment> Enrollments { get; set; }
+    public DbSet<Grade> Grades { get; set; }
+    public DbSet<StudentGrade> StudentGrades { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {

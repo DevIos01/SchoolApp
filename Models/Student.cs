@@ -11,4 +11,6 @@ public class Student
     // foreign key + the class it points to
     public int ClassId { get; set; }
     public SchoolClass Class { get; set; } = null!;
+
+    public List<Enrollment> Enrollments { get; set; } = [];
 }

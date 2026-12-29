@@ -20,6 +20,33 @@ public static class StudentMenu
         Print(Sort(db.Students.Include(s => s.Class).Where(s => s.ClassId == classId)));
     }
 
+    // Class, courses and grades for every student
+    public static void ShowInfo()
+    {
+        using var db = new SchoolContext();
+
+        var students = db.Students
+            .Include(s => s.Class)
+            .Include(s => s.Enrollments).ThenInclude(e => e.Course)
+            .Include(s => s.Enrollments).ThenInclude(e => e.StudentGrade!.Grade)
+            .OrderBy(s => s.LastName);
+
+        foreach (var s in students)
+        {
+            Console.WriteLine($"\n{s.FirstName} {s.LastName}, {s.Class.Name}");
+
+            if (s.Enrollments.Count == 0)
+                Console.WriteLine("  Inga kurser");
+
+            foreach (var e in s.Enrollments)
+            {
+                string status = e.IsFinished ? "avslutad" : "pågående";
+                string grade = e.StudentGrade == null ? "-" : e.StudentGrade.Grade.Letter;
+                Console.WriteLine($"  {e.Course.Name,-15} {status,-10} betyg: {grade}");
+            }
+        }
+    }
+
     public static void Add()
     {
         using var db = new SchoolContext();
